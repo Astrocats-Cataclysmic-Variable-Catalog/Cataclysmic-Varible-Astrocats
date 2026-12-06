@@ -19,7 +19,9 @@ def do_simbad(catalog):
 					 'http://simbad.harvard.edu/simbad/sim-script',
 					 'https://simbad.cfa.harvard.edu/simbad/sim-script',
                      'http://simbad.u-strasbg.fr/simbad/sim-script',
-		     'https://simbad.cds.unistra.fr/simbad/sim-script']
+		     'https://simbad.cds.unistra.fr/simbad/sim-script',
+					'https://simbad.idia.ac.za/simbad/',
+					'https://simbad.idia.ac.za/simbad/sim-fscript']
     simbadbadcoordbib = ['2013ApJ...770..107C','url:vsnet',]
     simbadbadtypebib = ['2014ApJ...796...87I', '2015MNRAS.448.1206M',
                         '2015ApJ...807L..18N']
@@ -40,6 +42,7 @@ def do_simbad(catalog):
         customSimbad.SIMBAD_URL = mirror
         try:
             table = customSimbad.query_criteria('maintypes=CV* | maintypes="CV?" | maintypes=No* | maintypes="No?"')
+			print('Currently performing Simbad Mirror: '+ str(mirror))
         except Exception:
             continue
         else:
