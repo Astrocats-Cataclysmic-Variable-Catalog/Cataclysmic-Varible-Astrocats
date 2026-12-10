@@ -32,7 +32,7 @@ def do_simbad(catalog):
     badurlbibname = ['url:TNS','url:ASASSN','url:Lasair','url:AAVSO','url:IAUC','url:vsnet','url:ALeRCE','url:MPE']
     simbadbannedcats = ['[TBV2008]', 'OGLE-MBR']
     simbadbannednames = ['SN']
-    customSimbad = Simbad(find_mirror = True)
+    customSimbad = Simbad(simbad_server = 'simbad.idia.ac.za')
     customSimbad.ROW_LIMIT = -1
     customSimbad.TIMEOUT = 320
     customSimbad.add_votable_fields('otype', 'sptype', 'sp_bibcode', 'id')
