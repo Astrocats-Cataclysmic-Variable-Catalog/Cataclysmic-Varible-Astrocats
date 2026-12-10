@@ -2,7 +2,7 @@
 """
 import re
 
-from astroquery.simbad import Simbad
+from astroquery.simbad import Simbad, conf
 
 from astrocats.catalog.utils import is_number, pbar, single_spaces, uniq_cdl
 from astrocats.cataclysmic.cataclysmic import CATACLYSMIC
@@ -32,8 +32,9 @@ def do_simbad(catalog):
     badurlbibname = ['url:TNS','url:ASASSN','url:Lasair','url:AAVSO','url:IAUC','url:vsnet','url:ALeRCE','url:MPE']
     simbadbannedcats = ['[TBV2008]', 'OGLE-MBR']
     simbadbannednames = ['SN']
+    conf.servers_list.append("simbad.idia.ac.za")
+    Simbad.server = "simbad.idia.ac.za"
     customSimbad = Simbad()
-    customSimbad.SIMBAD_URL='https://simbad.idia.ac.za/simbad/sim-fscript'
     customSimbad.ROW_LIMIT = -1
     customSimbad.TIMEOUT = 320
     customSimbad.add_votable_fields('otype', 'sptype', 'sp_bibcode', 'id')
