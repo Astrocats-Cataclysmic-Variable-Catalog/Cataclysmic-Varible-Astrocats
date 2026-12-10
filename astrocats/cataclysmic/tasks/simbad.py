@@ -42,7 +42,7 @@ def do_simbad(catalog):
         customSimbad.SIMBAD_URL = mirror
         try:
             table = customSimbad.query_criteria('maintypes=CV* | maintypes="CV?" | maintypes=No* | maintypes="No?"')
-			print('Currently performing Simbad Mirror: '+ str(mirror))
+            print('Currently performing Simbad Mirror: '+ str(mirror))
         except Exception:
             continue
         else:
