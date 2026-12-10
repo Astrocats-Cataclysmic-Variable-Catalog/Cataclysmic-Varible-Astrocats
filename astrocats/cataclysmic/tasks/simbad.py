@@ -34,6 +34,8 @@ def do_simbad(catalog):
     simbadbannednames = ['SN']
     conf.servers_list.append("simbad.idia.ac.za")
     Simbad.server = "simbad.idia.ac.za"
+    Simbad.SIMBAD_URL = "simbad.idia.ac.za"
+	print(Simbad.SIMBAD_URL, Simbad.server)
     customSimbad = Simbad()
     customSimbad.ROW_LIMIT = -1
     customSimbad.TIMEOUT = 320
