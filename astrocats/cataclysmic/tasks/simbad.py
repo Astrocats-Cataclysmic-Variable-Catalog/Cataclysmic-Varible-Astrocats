@@ -20,7 +20,6 @@ def do_simbad(catalog):
 					 'https://simbad.cfa.harvard.edu/simbad/sim-script',
                      'http://simbad.u-strasbg.fr/simbad/sim-script',
 		     'https://simbad.cds.unistra.fr/simbad/sim-script',
-					'https://simbad.idia.ac.za/simbad/',
 					'https://simbad.idia.ac.za/simbad/sim-fscript',
                     'https://simbad.idia.ac.za/simbad/sim-script']
     simbadbadcoordbib = ['2013ApJ...770..107C','url:vsnet',]
@@ -33,16 +32,11 @@ def do_simbad(catalog):
     badurlbibname = ['url:TNS','url:ASASSN','url:Lasair','url:AAVSO','url:IAUC','url:vsnet','url:ALeRCE','url:MPE']
     simbadbannedcats = ['[TBV2008]', 'OGLE-MBR']
     simbadbannednames = ['SN']
-    conf.servers_list.append("simbad.idia.ac.za")
-    Simbad.server = "simbad.idia.ac.za"
-    Simbad.SIMBAD_URL = "simbad.idia.ac.za"
-    print(Simbad.SIMBAD_URL, Simbad.server)
     customSimbad = Simbad()
     customSimbad.ROW_LIMIT = -1
     customSimbad.TIMEOUT = 320
     customSimbad.add_votable_fields('otype', 'sptype', 'sp_bibcode', 'id')
     table = []
-    print(customSimbad.SIMBAD_URL)
     for mirror in simbadmirrors:
         customSimbad.SIMBAD_URL = mirror
         try:
